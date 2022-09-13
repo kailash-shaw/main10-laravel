@@ -1,5 +1,6 @@
 <?php
 
+
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -13,6 +14,48 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
+Route::get('login', function () {
+    return redirect()->route('adminLogin');
+})->name('login');
+
+
+Route::match(['get', 'post'], 'logout', [\App\Http\Controllers\Admin\AdminAuthController::class, 'logout'])->name('logout');
+
 Route::get('/', function () {
-    return view('admin.user.list');
+    return redirect()->route('adminDashboard');
 });
+Route::get('form', function () {
+    return view('admin.form');
+});
+
+
+Route::group(
+    ['prefix' => 'admin'],
+    function () {
+        Route::get('/', function () {
+            return redirect()->route('adminDashboard');
+        });
+
+        Route::group(['middleware' => 'guest'], function () {
+            Route::match(['get', 'post'], 'login', [\App\Http\Controllers\Admin\AdminAuthController::class, 'login'])->name('adminLogin');
+
+            Route::get('/forget-password', [\App\Http\Controllers\Admin\AdminAuthController::class, 'forgetPassword'])->name('admin.forgetPassword');
+            Route::post('/forget-password', [\App\Http\Controllers\Admin\AdminAuthController::class, 'forgetPasswordAction'])->name('admin.forgetPassword.action');
+
+
+            Route::get('/reset-password/{token}', [\App\Http\Controllers\Admin\AdminAuthController::class, 'resetPassword'])->name('admin.resetPassword');
+            Route::post('/reset-password', [\App\Http\Controllers\Admin\AdminAuthController::class, 'resetPasswordAction'])->name('admin.resetPassword.action');
+        });
+
+        Route::group(
+            ['middleware' => 'auth'],
+            function () {
+                Route::get('dashboard', [\App\Http\Controllers\Admin\AdminDashboardController::class, 'index'])->name('adminDashboard');
+
+                Route::resource('user', UserController::class);
+                
+                Route::match(['get', 'post'], 'download-user-list', [\App\Http\Controllers\CampaignController::class, 'downloadUser'])->name('downloadUser');
+            }
+        );
+    }
+);
