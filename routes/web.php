@@ -38,6 +38,7 @@ Route::group(
 
         Route::group(['middleware' => 'guest'], function () {
             Route::match(['get', 'post'], 'login', [\App\Http\Controllers\Admin\AdminAuthController::class, 'login'])->name('adminLogin');
+            Route::match(['get', 'post'], 'registration', [\App\Http\Controllers\Admin\AdminAuthController::class, 'login'])->name('adminRegister');
 
             Route::get('/forget-password', [\App\Http\Controllers\Admin\AdminAuthController::class, 'forgetPassword'])->name('admin.forgetPassword');
             Route::post('/forget-password', [\App\Http\Controllers\Admin\AdminAuthController::class, 'forgetPasswordAction'])->name('admin.forgetPassword.action');
@@ -53,7 +54,7 @@ Route::group(
                 Route::get('dashboard', [\App\Http\Controllers\Admin\AdminDashboardController::class, 'index'])->name('adminDashboard');
 
                 Route::resource('user', UserController::class);
-                
+
                 Route::match(['get', 'post'], 'download-user-list', [\App\Http\Controllers\CampaignController::class, 'downloadUser'])->name('downloadUser');
             }
         );
