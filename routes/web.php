@@ -1,6 +1,6 @@
 <?php
 
-
+use App\Http\Controllers\Admin\AgentController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -38,7 +38,7 @@ Route::group(
 
         Route::group(['middleware' => 'guest'], function () {
             Route::match(['get', 'post'], 'login', [\App\Http\Controllers\Admin\AdminAuthController::class, 'login'])->name('adminLogin');
-            Route::match(['get', 'post'], 'registration', [\App\Http\Controllers\Admin\AdminAuthController::class, 'login'])->name('adminRegister');
+            Route::match(['get', 'post'], 'registration', [\App\Http\Controllers\Admin\AdminAuthController::class, 'registration'])->name('adminRegister');
 
             Route::get('/forget-password', [\App\Http\Controllers\Admin\AdminAuthController::class, 'forgetPassword'])->name('admin.forgetPassword');
             Route::post('/forget-password', [\App\Http\Controllers\Admin\AdminAuthController::class, 'forgetPasswordAction'])->name('admin.forgetPassword.action');
@@ -53,9 +53,7 @@ Route::group(
             function () {
                 Route::get('dashboard', [\App\Http\Controllers\Admin\AdminDashboardController::class, 'index'])->name('adminDashboard');
 
-                Route::resource('user', UserController::class);
-
-                Route::match(['get', 'post'], 'download-user-list', [\App\Http\Controllers\CampaignController::class, 'downloadUser'])->name('downloadUser');
+                Route::resource('agent', AgentController::class);
             }
         );
     }

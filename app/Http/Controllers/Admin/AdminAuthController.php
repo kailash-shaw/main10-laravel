@@ -24,8 +24,6 @@ class AdminAuthController extends Controller
     /***:- admin login  -:***/
     public function loginAction($request)
     {
-        dd($request->all());
-
         $request->validate([
             'email' => 'required|email',
             'password' => 'required'
@@ -68,5 +66,43 @@ class AdminAuthController extends Controller
         $request->session()->flash('color', 'success');
         $request->session()->flash('msg', 'You have logout successfull.');
         return redirect()->route('adminLogin');
+    }
+
+    public function registration(Request $request)
+    {
+        // dd($request->all());
+        if ($request->isMethod('post')) {
+            return $this->registrationAction($request);
+        }
+        return view('admin.auth.register');
+    }
+
+    public function registrationAction($request)
+    {
+
+        $request->validate([
+            'email' => 'required||email:rfc,dns|unique:users,email',
+            'password' => 'required|min:8',
+            'cpassword' => 'required|same:password'
+        ], [
+            'email' => 'Please enter email.',
+            'password' => 'Please enter password.'
+        ]);
+        $data = $request->except(['_token']);
+
+        $data['email'] = trim($request->input('email'));
+        $data['password'] = bcrypt($request->input('password'));
+        // dd($data);
+
+
+        $user = User::create($data);
+        Auth::login($user);
+
+        if (Auth::check()) {
+            return redirect()->route('adminDashboard');
+        } else {
+            return back()->with('msg', 'Email or Password Incorrect')
+                ->with('color', 'danger');
+        };
     }
 }
