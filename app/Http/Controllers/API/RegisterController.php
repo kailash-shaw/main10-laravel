@@ -18,11 +18,11 @@ class RegisterController extends BaseController
     public function register(Request $request)
     {
 
-        dd($request->all());
+        // dd($request->all());
 
         $validator = Validator::make($request->all(), [
-            'name' => 'required',
-            'email' => 'required|email',
+            'first_name' => 'required',
+            'last_name' => 'required',
             'phone' => 'required',
             'zip' => 'required',
             'address' => 'required',
@@ -34,7 +34,8 @@ class RegisterController extends BaseController
         }
         try {
             $input = $request->all();
-            $input['password'] = bcrypt($input['password']);
+            $input['password'] = bcrypt($input['phone']);
+            $input['email'] = bcrypt($input['phone'] . '@main10.in');
 
             $file_name = null;
             if ($request->hasFile('file')) {
@@ -47,12 +48,9 @@ class RegisterController extends BaseController
             $success['token'] =  $user->createToken('MyApp')->plainTextToken;
             $success['user'] =  $user;
 
-            return $this->sendResponse($success, 'User register successfully.');
+            return $this->sendResponse($success, 'Agent register successfully.');
         } catch (\Exception  $e) {
-            return response()->json([
-                'status' => 0,
-                'msg' => $e->getMessage()
-            ]);
+            return $this->sendError('Validation Error.', $e->getMessage());
         }
     }
 

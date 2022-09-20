@@ -22,6 +22,12 @@ Route::get('login', function () {
 Route::match(['get', 'post'], 'logout', [\App\Http\Controllers\Admin\AdminAuthController::class, 'logout'])->name('logout');
 
 Route::get('/', function () {
+    \Artisan::call('cache:clear');
+    \Artisan::call('view:clear');
+    \Artisan::call('config:clear');
+    \Artisan::call('route:clear');
+    \Artisan::call('optimize:clear');
+
     return redirect()->route('adminDashboard');
 });
 Route::get('form', function () {
