@@ -17,13 +17,10 @@ class RegisterController extends BaseController
      */
     public function register(Request $request)
     {
-
-        // dd($request->all());
-
         $validator = Validator::make($request->all(), [
             'first_name' => 'required',
             'last_name' => 'required',
-            'phone' => 'required',
+            'phone' => 'required|unique:users,phone',
             'zip' => 'required',
             'address' => 'required',
             'file' => 'mimes:jpeg,jpg,png|max:2048|dimensions:min_width=100,min_height=100'
@@ -35,7 +32,7 @@ class RegisterController extends BaseController
         try {
             $input = $request->all();
             $input['password'] = bcrypt($input['phone']);
-            $input['email'] = bcrypt($input['phone'] . '@main10.in');
+            $input['email'] = $input['phone'] . '@main10.in';
 
             $file_name = null;
             if ($request->hasFile('file')) {
