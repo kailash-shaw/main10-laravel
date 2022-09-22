@@ -41,6 +41,7 @@ class RegisterController extends BaseController
             }
 
             $input['profile_image'] = $file_name;
+            $success['status'] =  0;
             $user = User::create($input);
             $success['token'] =  $user->createToken('MyApp')->plainTextToken;
             $success['user'] =  $user;
@@ -50,6 +51,35 @@ class RegisterController extends BaseController
             return $this->sendError('Validation Error.', $e->getMessage());
         }
     }
+
+    /**
+     * Register api
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function viewAgent(Request $request, $phone)
+    {
+        $validator = Validator::make(['phone' => $phone], [
+            'phone' => 'required|exists:users,phone',
+        ]);
+
+        if ($validator->fails()) {
+            return $this->sendError('Validation Error.', $validator->errors());
+        }
+        try {
+
+            $user = User::where([
+                'phone' => $phone
+            ])->first();
+            $user->profile_image = ($user->profile_image == null || $user->profile_image == '') ? 'assets/Images/profile-pic.png' : asset('uploads/profile_image/original', $user->profile_image);
+            $success['user'] =  $user;
+
+            return $this->sendResponse($success, 'Agent found successfully.');
+        } catch (\Exception  $e) {
+            return $this->sendError('Validation Error.', $e->getMessage());
+        }
+    }
+
 
     /**
      * Login api

@@ -14,6 +14,10 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
+Route::get('/', function () {
+    return redirect()->route('adminDashboard');
+});
+
 Route::get('login', function () {
     return redirect()->route('adminLogin');
 })->name('login');
@@ -21,15 +25,16 @@ Route::get('login', function () {
 
 Route::match(['get', 'post'], 'logout', [\App\Http\Controllers\Admin\AdminAuthController::class, 'logout'])->name('logout');
 
-Route::get('/', function () {
+
+Route::get('/clear', function () {
     \Artisan::call('cache:clear');
     \Artisan::call('view:clear');
     \Artisan::call('config:clear');
     \Artisan::call('route:clear');
     \Artisan::call('optimize:clear');
-
-    return redirect()->route('adminDashboard');
+    return 'cleared';
 });
+
 Route::get('form', function () {
     return view('admin.form');
 });
@@ -58,6 +63,10 @@ Route::group(
             ['middleware' => 'auth'],
             function () {
                 Route::get('dashboard', [\App\Http\Controllers\Admin\AdminDashboardController::class, 'index'])->name('adminDashboard');
+
+                Route::get('service-list', [\App\Http\Controllers\Admin\AgentController::class, 'serviceList'])->name('serviceList');
+                Route::get('service-detail/{id}', [\App\Http\Controllers\Admin\AgentController::class, 'serviceDetail'])->name('serviceDetail');
+                Route::post('update-service/{id}', [\App\Http\Controllers\Admin\AgentController::class, 'updateService'])->name('updateService');
 
                 Route::resource('agent', AgentController::class);
             }

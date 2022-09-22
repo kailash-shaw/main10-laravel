@@ -20,10 +20,18 @@ Agent
     <li class="breadcrumb-item"><a href="{{ route('adminDashboard')}}">Home</a></li>
     <li class="breadcrumb-item active">Agent</li>
 </ol>
+
+
 @endsection
 
 
 @section('mainContent')
+@if (Session::has('msg'))
+<div class="alert alert-{{ Session::get('color') }}" role="alert">
+    {{ Session::get('msg') }}
+</div>
+@endif
+
 <!-- Small boxes (Stat box) -->
 <div class="row">
     <div class="col-12">
@@ -31,7 +39,7 @@ Agent
         {{-- @dd($userData) --}}
         <div class="card">
             <div class="card-header">
-                <h3 class="card-title">DataTable with default features</h3>
+                {{-- <h3 class="card-title">DataTable with default features</h3> --}}
             </div>
             <!-- /.card-header -->
             <div class="card-body">
@@ -57,8 +65,8 @@ Agent
                             <th>{{ $value->email }}</th>
                             <th>{{ $value->phone }}</th>
                             <th>{{ $value->address }}</th>
-                            <th>{{ $value->status }}</th>
-                            <th>View</th>
+                            <th>{{ $value->status==1?'Active':'Inactive' }}</th>
+                            <th><a href="{{ route('agent.edit',$value->id) }}">View</a></th>
                         </tr>
                         @endforeach
 

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Service;
 use App\Models\User;
 use Illuminate\Http\Request;
 
@@ -19,6 +20,7 @@ class AgentController extends Controller
         $userData = User::where(['status' => 1])->where('id', '<>', '1')->get();
         return view('admin.agent.list', compact('userData'));
     }
+
 
     /**
      * Show the form for creating a new resource.
@@ -60,7 +62,8 @@ class AgentController extends Controller
      */
     public function edit($id)
     {
-        //
+        $agent = User::findOrFail($id);
+        return view('admin.agent.agent', compact('agent'));
     }
 
     /**
@@ -72,7 +75,14 @@ class AgentController extends Controller
      */
     public function update(Request $request, $id)
     {
-        //
+        // dd($request->all(), $id);
+
+        $agent = User::findOrFail($id);
+        User::where('id', $id)->update([
+            'status' => $request->input('status')
+        ]);
+        return redirect()->route('agent.index')->with('msg', 'Agent status updated successfully.')
+            ->with('color', 'success');
     }
 
     /**
@@ -84,5 +94,44 @@ class AgentController extends Controller
     public function destroy($id)
     {
         //
+    }
+
+    public function serviceList(Request $request)
+    {
+
+        $services = Service::get();
+        return view('admin.services.list', compact('services'));
+    }
+
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function serviceDetail($id)
+    {
+        $service = Service::findOrFail($id);
+        return view('admin.services.services', compact('service'));
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function updateService(Request $request, $id)
+    {
+
+        // dd($request->all(), $id, $request->input('status'));
+        $agent = Service::findOrFail($id);
+        Service::where('id', $id)->update([
+            'status' => $request->input('status')
+        ]);
+        return redirect()->route('serviceList')->with('msg', 'Service status updated successfully.')
+            ->with('color', 'success');
     }
 }
