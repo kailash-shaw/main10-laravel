@@ -80,6 +80,29 @@ class RegisterController extends BaseController
         }
     }
 
+    public function updateAgentPayment(Request $request)
+    {
+
+        //         auth('sanctum')->user()->id
+        // auth('sanctum')->check()
+        dd($request->all(), auth('sanctum')->user()->id);
+        try {
+
+            $user = User::where([
+                'id' => auth('sactum')->user()->id
+            ])->update([
+                'payment_amount' => $request->input('payment_amount'),
+                'payment_status' => 1,
+                'payment_id' => $request->input('payment_id'),
+            ]);
+            $success['user'] =  $user;
+
+            return $this->sendResponse($success, 'Agent payment updated successfully.');
+        } catch (\Exception  $e) {
+            return $this->sendError('Validation Error.', $e->getMessage());
+        }
+    }
+
 
     /**
      * Login api

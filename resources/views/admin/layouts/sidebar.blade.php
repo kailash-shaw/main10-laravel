@@ -113,6 +113,14 @@
                      <p>Help Center</p>
                  </a>
              </li>
+             <li class="nav-item">
+                 <a href="{{ route('adminChangePassword')}}" class="nav-link @if (request()->is('admin/change-password'))
+                        active
+                 @endif ">
+                     <i class="nav-icon fas fa-ellipsis-h"></i>
+                     <p>Change Password</p>
+                 </a>
+             </li>
 
 
 

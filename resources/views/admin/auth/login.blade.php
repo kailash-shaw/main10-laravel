@@ -17,6 +17,9 @@
                 <a href="{{url('/')}}" class="h1"><b>Main</b>10</a>
             </div>
             <div class="card-body">
+                @if (Session::has('msg'))
+                <p class="login-box-msg text-{{ Session::get('color') }}">{{ Session::get('msg') }}</p>
+                @endif
                 <p class="login-box-msg">Sign in to start your session</p>
 
                 <form action="{{ route('adminLogin') }}" method="post" id="loginForm">
@@ -41,6 +44,9 @@
                                 <span class="fas fa-lock"></span>
                             </div>
                         </div>
+                        @error('password')
+                        <span>{{ $message }}</span>
+                        @enderror
                     </div>
                     <div class="row">
                         <div class="col-8">

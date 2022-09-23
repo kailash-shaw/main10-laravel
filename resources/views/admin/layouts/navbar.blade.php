@@ -40,7 +40,7 @@
                        class="img-size-50 mr-3 img-circle profile-img">
                </a>
                <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
-                   <a href="{{ url('/') }}" class="dropdown-item">
+                   <a href="{{ route('adminChangePassword') }}" class="dropdown-item">
                        <!-- Message Start -->
                        <div class="media">
                            <div class="media-body">

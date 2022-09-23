@@ -35,6 +35,7 @@ Route::controller(RegisterController::class)->group(function () {
 
 Route::middleware('auth:sanctum')->group(function () {
     Route::resource('products', ProductController::class);
+    Route::post('update-agent-payment', [RegisterController::class, 'updateAgentPayment']);
 });
 
 Route::controller(ServiceController::class)->group(function () {

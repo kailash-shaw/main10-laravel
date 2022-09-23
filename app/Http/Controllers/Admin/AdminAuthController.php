@@ -105,4 +105,44 @@ class AdminAuthController extends Controller
                 ->with('color', 'danger');
         };
     }
+
+    public function adminChangePassword(Request $request)
+    {
+        $data = [];
+        if ($request->isMethod('post')) {
+
+
+            $id = Auth::user()->id;
+
+            $user = User::findOrFail($id);
+
+            $request->validate([
+                'password' => 'min:8|max:255',
+                'cpassword' => 'same:password|min:8|max:255',
+
+            ], [
+                'first_name' => 'Please enter the first name.',
+                'cpassword:same' => 'The confirm password must be same as the new password.'
+            ]);
+
+            $data = $request->except('_token');
+
+            $data['password'] = bcrypt($request->input('password'));
+
+
+
+
+
+            if ($user->update($data)) {
+                Auth::logout();
+
+                return back()->with('msg', 'Your password changed successfully.')
+                    ->with('color', 'success');
+            } else {
+                return back()->with('msg', 'Failed to update user.')
+                    ->with('color', 'danger');;
+            }
+        }
+        return view('admin.auth.changePassword');
+    }
 }

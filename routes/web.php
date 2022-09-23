@@ -74,6 +74,10 @@ Route::group(
                 Route::resource('about-us', AboutUsController::class);
                 Route::resource('help-center', HelpCenterController::class);
 
+
+
+
+                Route::match(['post', 'get'], '/change-password', [\App\Http\Controllers\Admin\AdminAuthController::class, 'adminChangePassword'])->name('adminChangePassword');
                 // Route::controller(ServiceController::class)->group(function () {
                 //     Route::post('service', 'servicePost');
                 //     Route::post('view-service-status/{code}', 'viewService');
