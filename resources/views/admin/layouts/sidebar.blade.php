@@ -97,6 +97,22 @@
                      <p>Service List</p>
                  </a>
              </li>
+             <li class="nav-item">
+                 <a href="{{ route('about-us.index')}}" class="nav-link @if (request()->is('admin/about-us')||request()->is('admin/about-us/*'))
+                        active
+                 @endif ">
+                     <i class="nav-icon fas fa-ellipsis-h"></i>
+                     <p>About Us</p>
+                 </a>
+             </li>
+             <li class="nav-item">
+                 <a href="{{ route('help-center.index')}}" class="nav-link @if (request()->is('admin/help-center')||request()->is('admin/help-center/*'))
+                        active
+                 @endif ">
+                     <i class="nav-icon fas fa-ellipsis-h"></i>
+                     <p>Help Center</p>
+                 </a>
+             </li>
 
 
 

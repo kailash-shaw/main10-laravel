@@ -5,6 +5,8 @@ namespace App\Http\Controllers\API;
 use Illuminate\Http\Request;
 
 use App\Http\Controllers\API\BaseController as BaseController;
+use App\Models\AboutUs;
+use App\Models\Help;
 use App\Models\Service;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
@@ -72,6 +74,38 @@ class ServiceController extends BaseController
             $success['service'] =  $service;
 
             return $this->sendResponse($success, 'Service info found successfully.');
+        } catch (\Exception  $e) {
+            return $this->sendError('Validation Error.', $e->getMessage());
+        }
+    }
+
+    public function aboutUs()
+    {
+        try {
+
+            $service = AboutUs::where([
+                'status' => 1
+            ])->get();
+
+            $success['about'] =  $service;
+
+            return $this->sendResponse($success, 'About us info found successfully.');
+        } catch (\Exception  $e) {
+            return $this->sendError('Validation Error.', $e->getMessage());
+        }
+    }
+    public function helpCenter($typeId)
+    {
+        try {
+
+            $service = Help::where([
+                'status' => 1,
+                'help_type' => $typeId
+            ])->get();
+
+            $success['helps'] =  $service;
+
+            return $this->sendResponse($success, 'help center info found successfully.');
         } catch (\Exception  $e) {
             return $this->sendError('Validation Error.', $e->getMessage());
         }

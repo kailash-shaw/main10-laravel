@@ -1,6 +1,8 @@
 <?php
 
+use App\Http\Controllers\AboutUsController;
 use App\Http\Controllers\Admin\AgentController;
+use App\Http\Controllers\HelpCenterController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -69,6 +71,14 @@ Route::group(
                 Route::post('update-service/{id}', [\App\Http\Controllers\Admin\AgentController::class, 'updateService'])->name('updateService');
 
                 Route::resource('agent', AgentController::class);
+                Route::resource('about-us', AboutUsController::class);
+                Route::resource('help-center', HelpCenterController::class);
+
+                // Route::controller(ServiceController::class)->group(function () {
+                //     Route::post('service', 'servicePost');
+                //     Route::post('view-service-status/{code}', 'viewService');
+                // });
+
             }
         );
     }
