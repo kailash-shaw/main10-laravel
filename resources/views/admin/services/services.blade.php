@@ -99,6 +99,20 @@ Service Details
                         </div>
                         <div class="col-md-4">
                             <div class="form-group">
+                                <label for="visit_date">Visit Date</label>
+                                <input type="date" name="visit_date" class="form-control" id="visit_date" placeholder=""
+                                    value="{{ old('visit_date',date('Y-m-d',strtotime($service->visit_time))) }}">
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="visit_time">Visit Time </label>
+                                <input type="time" name="visit_time" class="form-control" id="visit_time" placeholder=""
+                                    value="{{ old('visit_time',date('H:m',strtotime($service->visit_time))) }}">
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
                                 <label for="status">Service Status</label>
                                 <select class="form-control" id="status" name="status">
                                     <option value="pending" {{$service->status=='pending'?'selected':''  }}>Pending

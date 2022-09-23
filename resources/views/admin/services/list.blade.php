@@ -49,10 +49,10 @@ Services
                             <th>Email</th>
                             <th>Phone</th>
                             <th>Address</th>
-                            <th>Landmark</th>
                             <th>Postal Pincode</th>
-                            <th>Details</th>
                             <th>Service Name</th>
+                            <th>Service Code</th>
+                            <th>Visit Date/Time</th>
                             <th>Status</th>
                             <th>Action</th>
                         </tr>
@@ -66,10 +66,10 @@ Services
                             <th>{{ $value->email }}</th>
                             <th>{{ $value->phone }}</th>
                             <th>{{ $value->address }}</th>
-                            <th>{{ $value->landmark }}</th>
                             <th>{{ $value->zip }}</th>
-                            <th>{{ $value->details }}</th>
                             <th>{{ $value->service }}</th>
+                            <th>{{ $value->service_code }}</th>
+                            <th>{{ date('d-m-Y H:i:s',strtotime($value->visit_time)) }}</th>
                             <th>{{ $value->status }}</th>
                             <th><a href="{{ route('serviceDetail',['id'=>$value->id]) }}">View</a></th>
                         </tr>
@@ -84,10 +84,10 @@ Services
                             <th>Email</th>
                             <th>Phone</th>
                             <th>Address</th>
-                            <th>Landmark</th>
                             <th>Postal Pincode</th>
-                            <th>Details</th>
                             <th>Service Name</th>
+                            <th>Service Code</th>
+                            <th>Visit Date/Time</th>
                             <th>Status</th>
                             <th>Action</th>
                         </tr>

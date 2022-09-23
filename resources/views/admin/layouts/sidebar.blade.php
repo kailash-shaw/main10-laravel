@@ -90,7 +90,7 @@
                  </a>
              </li>
              <li class="nav-item">
-                 <a href="{{ route('serviceList')}}" class="nav-link @if (request()->is('admin/service-list')||request()->is('admin/serservice-detail'))
+                 <a href="{{ route('serviceList')}}" class="nav-link @if (request()->is('admin/service-list')||request()->is('admin/service-detail/*'))
                         active
                  @endif ">
                      <i class="nav-icon fas fa-ellipsis-h"></i>

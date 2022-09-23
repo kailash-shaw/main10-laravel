@@ -128,8 +128,13 @@ class AgentController extends Controller
 
         // dd($request->all(), $id, $request->input('status'));
         $agent = Service::findOrFail($id);
+
+        // dd($request->all());
+
+        // dd();
         Service::where('id', $id)->update([
-            'status' => $request->input('status')
+            'status' => $request->input('status'),
+            'visit_time' => $request->input('visit_date') . ' ' . $request->input('visit_time'),
         ]);
         return redirect()->route('serviceList')->with('msg', 'Service status updated successfully.')
             ->with('color', 'success');
