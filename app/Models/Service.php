@@ -20,5 +20,7 @@ class Service extends Model
         'landmark',
         'service',
         'service_code',
+        'visit_time',
+        'status'
     ];
 }

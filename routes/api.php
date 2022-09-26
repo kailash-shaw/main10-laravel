@@ -43,4 +43,5 @@ Route::controller(ServiceController::class)->group(function () {
     Route::get('about-us', 'aboutUs');
     Route::get('help-center/{help_type}', 'helpCenter');
     Route::post('view-service-status/{code}', 'viewService');
+    Route::post('upload-service-image', 'serviceImagePost');
 });

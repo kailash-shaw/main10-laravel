@@ -8,6 +8,7 @@ use App\Http\Controllers\API\BaseController as BaseController;
 use App\Models\AboutUs;
 use App\Models\Help;
 use App\Models\Service;
+use App\Models\ServiceImage;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Validator;
@@ -48,6 +49,38 @@ class ServiceController extends BaseController
             $input['status'] =  'processing';
             $user = Service::create($input);
             $success['service_code'] =  $serviceCode;
+            $success['service_id'] =  $user->id;
+
+            return $this->sendResponse($success, 'Your service request submitted successfully.');
+        } catch (\Exception  $e) {
+            return $this->sendError('Validation Error.', $e->getMessage());
+        }
+    }
+    public function serviceImagePost(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'service_id' => 'required',
+            'file' => 'required|mimes:jpeg,jpg,png|max:2048'
+        ]);
+
+        if ($validator->fails()) {
+            return $this->sendError('Validation Error.', $validator->errors());
+        }
+        //  dd($request->all());
+        try {
+            $input = $request->all();
+            $file_name = null;
+            if ($request->hasFile('file')) {
+                $files = $request->file('file');
+                $file_name = uploadMultiImages($files, 'service_image', null, []);
+            }
+
+
+            $input['image'] = $file_name;
+            // dd($input);
+
+            $image = ServiceImage::create($input);
+            $success['image'] =  $image;
 
             return $this->sendResponse($success, 'Your service request submitted successfully.');
         } catch (\Exception  $e) {

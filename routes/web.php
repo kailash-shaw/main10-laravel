@@ -29,6 +29,7 @@ Route::match(['get', 'post'], 'logout', [\App\Http\Controllers\Admin\AdminAuthCo
 
 
 Route::get('/clear', function () {
+    \Artisan::call('dump-autoload');
     \Artisan::call('cache:clear');
     \Artisan::call('view:clear');
     \Artisan::call('config:clear');

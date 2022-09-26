@@ -26,6 +26,10 @@ class User extends Authenticatable
         'profile_image',
         'email',
         'password',
+        'payment_amount',
+        'payment_status',
+        'payment_id',
+        'status',
     ];
 
     /**

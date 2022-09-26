@@ -82,17 +82,12 @@ class RegisterController extends BaseController
 
     public function updateAgentPayment(Request $request)
     {
-
-        //         auth('sanctum')->user()->id
-        // auth('sanctum')->check()
-        dd($request->all(), auth('sanctum')->user()->id);
         try {
-
             $user = User::where([
-                'id' => auth('sactum')->user()->id
+                'id' => auth('sanctum')->user()->id
             ])->update([
                 'payment_amount' => $request->input('payment_amount'),
-                'payment_status' => 1,
+                'payment_status' => $request->input('payment_status'),
                 'payment_id' => $request->input('payment_id'),
             ]);
             $success['user'] =  $user;
