@@ -23,4 +23,13 @@ class Service extends Model
         'visit_time',
         'status'
     ];
+    /**
+     * Get all of the comments for the Service
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function serviceFiles()
+    {
+        return $this->hasMany(ServiceImage::class, 'service_id', 'id');
+    }
 }

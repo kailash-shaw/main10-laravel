@@ -112,7 +112,8 @@ class AgentController extends Controller
      */
     public function serviceDetail($id)
     {
-        $service = Service::findOrFail($id);
+        $service = Service::with(['serviceFiles'])->findOrFail($id);
+        // dd($service);
         return view('admin.services.services', compact('service'));
     }
 
