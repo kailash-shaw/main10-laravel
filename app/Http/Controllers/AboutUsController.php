@@ -38,7 +38,7 @@ class AboutUsController extends Controller
     {
         $data = $request->except('_token');
         AboutUs::create($data);
-        return redirect()->route('about-us.index')->with('msg', 'Content added successfully.')
+        return redirect()->route('cms.index')->with('msg', 'Content added successfully.')
             ->with('color', 'success');
     }
 
@@ -77,7 +77,7 @@ class AboutUsController extends Controller
         $data = $request->except('_token', '_method');
         AboutUs::findOrFail($id);
         AboutUs::where('id', $id)->update($data);
-        return redirect()->route('about-us.index')->with('msg', 'Content updated successfully.')
+        return redirect()->route('cms.index')->with('msg', 'Content updated successfully.')
             ->with('color', 'success');
     }
 
@@ -91,7 +91,7 @@ class AboutUsController extends Controller
     {
         AboutUs::findOrFail($id);
         AboutUs::where('id', $id)->delete();
-        return redirect()->route('about-us.index')->with('msg', 'Content deleted successfully.')
+        return redirect()->route('cms.index')->with('msg', 'Content deleted successfully.')
             ->with('color', 'success');
     }
 }

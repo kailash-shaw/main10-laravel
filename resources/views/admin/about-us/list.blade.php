@@ -1,6 +1,6 @@
 @extends('admin.layouts.index')
 @section('title')
-About Us List
+CMS List
 @endsection
 @section('inlineCss')
 
@@ -12,13 +12,13 @@ About Us List
 
 
 @section('pageHeading')
-About Us
+CMS
 @endsection
 
 @section('breadcrumb')
 <ol class="breadcrumb float-sm-right">
     <li class="breadcrumb-item"><a href="{{ route('adminDashboard')}}">Home</a></li>
-    <li class="breadcrumb-item active">About Us</li>
+    <li class="breadcrumb-item active">CMS</li>
 </ol>
 @endsection
 
@@ -37,7 +37,7 @@ About Us
         <div class="card card-primary">
             <div class="card-header">
                 {{-- <h3 class="card-title">DataTable with default features</h3> --}}
-                <a class="btn btn-dark" href="{{ route('about-us.create') }}">Add New</a>
+                <a class="btn btn-dark" href="{{ route('cms.create') }}">Add New</a>
             </div>
             <!-- /.card-header -->
             <div class="card-body">
@@ -60,7 +60,7 @@ About Us
                             <th>{{ $value->title }}</th>
                             <th>{!! $value->descriptions !!}</th>
                             <th>{{( $value->status==1)?'Active':'Inactive' }}</th>
-                            <th><a href="{{ route('about-us.edit', $value->id) }}">Edit</a></th>
+                            <th><a href="{{ route('cms.edit', $value->id) }}">Edit</a></th>
                         </tr>
                         @endforeach
 

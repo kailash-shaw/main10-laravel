@@ -112,12 +112,13 @@ class ServiceController extends BaseController
         }
     }
 
-    public function aboutUs()
+    public function aboutUs($slug)
     {
         try {
 
             $service = AboutUs::where([
-                'status' => 1
+                'status' => 1,
+                'slug' => $slug
             ])->get();
 
             $success['about'] =  $service;

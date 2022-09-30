@@ -72,7 +72,7 @@ Route::group(
                 Route::post('update-service/{id}', [\App\Http\Controllers\Admin\AgentController::class, 'updateService'])->name('updateService');
 
                 Route::resource('agent', AgentController::class);
-                Route::resource('about-us', AboutUsController::class);
+                Route::resource('cms', AboutUsController::class);
                 Route::resource('help-center', HelpCenterController::class);
 
 

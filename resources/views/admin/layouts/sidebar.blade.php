@@ -98,11 +98,11 @@
                  </a>
              </li>
              <li class="nav-item">
-                 <a href="{{ route('about-us.index')}}" class="nav-link @if (request()->is('admin/about-us')||request()->is('admin/about-us/*'))
+                 <a href="{{ route('cms.index')}}" class="nav-link @if (request()->is('admin/cms')||request()->is('admin/cms/*'))
                         active
                  @endif ">
                      <i class="nav-icon fas fa-ellipsis-h"></i>
-                     <p>About Us</p>
+                     <p>CMS Pages</p>
                  </a>
              </li>
              <li class="nav-item">

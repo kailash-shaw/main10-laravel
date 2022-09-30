@@ -11,6 +11,7 @@ class AboutUs extends Model
     use HasFactory;
     protected $fillable = [
         'title',
+        'slug',
         'descriptions',
         'status'
     ];

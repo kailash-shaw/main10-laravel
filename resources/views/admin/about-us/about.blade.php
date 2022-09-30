@@ -1,6 +1,6 @@
 @extends('admin.layouts.index')
 @section('title')
-about us
+CMS
 @endsection
 @section('inlineCss')
 
@@ -10,7 +10,7 @@ about us
 
 
 @section('pageHeading')
-About Us
+CMS
 @endsection
 
 @section('breadcrumb')
@@ -36,13 +36,13 @@ About Us
             {{-- <form id="quickForm" action="{{ route('updateService',$service->id) }}" method="POST"> --}}
 
             @if(isset($pageInfo))
-            {!! Form::model($pageInfo, ['route' => ['about-us.update',
+            {!! Form::model($pageInfo, ['route' => ['cms.update',
             $pageInfo->id],'method'=>'post','enctype'=>'multipart/form-data' ,'class'=>'row g-1'])
             !!}
             @method('PUT')
             @else
             {!! Form::open(['route'
-            =>['about-us.store'],'method'=>'post','enctype'=>'multipart/form-data' ,'class'=>'row
+            =>['cms.store'],'method'=>'post','enctype'=>'multipart/form-data' ,'class'=>'row
             g-1'])
             !!}
             @endif
@@ -53,10 +53,17 @@ About Us
                     <div class="col-md-4">
                         <div class="form-group">
                             <label for="title">Title</label>
-                            {!! Form::text('title', null, ['class'=>'form-control','placeholder'=>'Enter
-                            title','id'=>'title']) !!}
+                            {!! Form::text('title', null, ['placeholder'=>'Enter title',
+                            'class'=>'form-control','id'=>'title']) !!}
                         </div>
                     </div>
+                    {{-- <div class="col-md-4">
+                        <div class="form-group">
+                            <label for="slug">Slug</label>
+                            {!! Form::text('slug', null, ['placeholder'=>'Enter slug',
+                            'class'=>'form-control','id'=>'slug']) !!}
+                        </div>
+                    </div> --}}
                     <div class="col-md-4">
                         <div class="form-group">
                             <label for="status">Status</label>
@@ -79,7 +86,7 @@ About Us
         </div>
         <!-- /.card-body -->
         <div class="card-footer">
-            <a href="{{route('about-us.index') }}" class="btn btn-primary btn-dark">Back</a>
+            <a href="{{route('cms.index') }}" class="btn btn-primary btn-dark">Back</a>
             <button type="submit" class="btn btn-primary">Submit</button>
         </div>
         </form>
