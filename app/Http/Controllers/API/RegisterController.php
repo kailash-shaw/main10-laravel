@@ -71,7 +71,8 @@ class RegisterController extends BaseController
             $user = User::where([
                 'phone' => $phone
             ])->first();
-            $user->profile_image = ($user->profile_image == null || $user->profile_image == '') ? 'assets/Images/profile-pic.png' : asset('uploads/profile_image/original', $user->profile_image);
+            $user->profile_image = ($user->profile_image == null || $user->profile_image == '') ? 'assets/Images/profile-pic.png' : asset('uploads/profile_image/original') . '/' . $user->profile_image;
+
             $success['user'] =  $user;
 
             return $this->sendResponse($success, 'Agent found successfully.');
@@ -86,11 +87,16 @@ class RegisterController extends BaseController
             $user = User::where([
                 'id' => auth('sanctum')->user()->id
             ])->update([
+                'payment_date' => date('Y-m-d H:i:s'),
                 'payment_amount' => $request->input('payment_amount'),
                 'payment_status' => $request->input('payment_status'),
                 'payment_id' => $request->input('payment_id'),
             ]);
-            $success['user'] =  $user;
+
+            $userInfo = User::find(
+                auth('sanctum')->user()->id
+            );
+            $success['user'] =  $userInfo;
 
             return $this->sendResponse($success, 'Agent payment updated successfully.');
         } catch (\Exception  $e) {

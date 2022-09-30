@@ -29,6 +29,7 @@ class User extends Authenticatable
         'payment_amount',
         'payment_status',
         'payment_id',
+        'payment_date',
         'status',
     ];
 
